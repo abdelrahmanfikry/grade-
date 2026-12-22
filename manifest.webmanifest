@@ -1,0 +1,20 @@
+{
+ "name": "GPA Calculator",
+ "short_name": "GPA",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "dir": "ltr",
+ "lang": "en",
+ "background_color": "#f1f4f3",
+ "theme_color": "#0b6350",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any maskable"
+  }
+ ],
+ "description": "Calculate your term and cumulative GPA, plan a target, and keep your courses saved — works offline."
+}

@@ -1,0 +1,105 @@
+/* gpa-plus.css — لوحة الأدوات الإضافية تحت أزرار المواد */
+#gp-panel{--gp:var(--primary,var(--primary-color,#4a6fa5));margin:18px 0 6px;font-size:15px;line-height:1.6;text-align:start}
+#gp-panel [hidden]{display:none!important}
+#gp-panel *{box-sizing:border-box}
+.gp-sum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.gp-sum:empty{display:none}
+.gp-sum span{background:rgba(127,127,127,.1);border:1px solid rgba(127,127,127,.2);border-radius:4px;padding:4px 10px;font-size:14px;white-space:nowrap}
+.gp-sum b{color:var(--gp);font-size:15.5px}
+.gp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.gp-card{background:#fff;border:1px solid rgba(127,127,127,.25);border-radius:8px;padding:14px 16px;min-width:0}
+.gp-card h3{margin:0 0 10px;font-size:16px;color:var(--gp);border:0;padding:0;text-align:start}
+.gp-row{display:flex;gap:10px;flex-wrap:wrap}
+.gp-row label{flex:1 1 110px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:inherit;opacity:.95;font-weight:600;margin:0;min-width:0}
+#gp-panel .gp-row select,#gp-panel .gp-row input{width:100%;min-width:0;padding:9px 10px;border:1.5px solid rgba(127,127,127,.35);border-radius:9px;font:inherit;font-size:15px;background:#fff;color:#222;margin:0;height:auto;flex:none}
+#gp-panel .gp-row input:focus{outline:2px solid var(--gp);outline-offset:1px;border-color:var(--gp)}
+.gp-out{margin-top:10px;padding:9px 12px;border-radius:10px;background:rgba(127,127,127,.09);font-size:14.5px;min-height:20px}
+.gp-out b{font-size:20px;color:var(--gp)}
+.gp-out.dim{font-size:14px}
+.gp-out.bad{background:rgba(220,53,69,.1);color:#b02a37}.gp-out.bad b{color:#b02a37}
+.gp-out.ok{background:rgba(40,167,69,.12);color:#1c7c36}.gp-out.ok b{color:#1c7c36}
+.gp-out i{font-style:normal;font-weight:700;font-size:13.5px;margin-inline:4px}.gp-out i.up{color:#1c7c36}.gp-out i.down{color:#b02a37}
+.gp-out small{opacity:.7}
+.gp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+#gp-panel .gp-actions button{all:unset;cursor:pointer;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;padding:7px 15px;border-radius:6px;border:1.5px solid var(--gp);color:var(--gp);font-weight:700;font-size:14px;line-height:1.5;transition:.15s}
+#gp-panel .gp-actions button:hover{background:var(--gp);color:#fff}
+#gp-panel .gp-actions button:focus-visible{outline:2px solid var(--gp);outline-offset:2px}
+#gp-panel #gp-undo{border-color:#d97706;color:#b45309;background:rgba(217,119,6,.08)}#gp-panel #gp-undo:hover{background:#d97706;color:#fff}
+#gp-saved{font-size:13px;color:#1c7c36;opacity:0;transition:opacity .3s}#gp-saved.on{opacity:1}
+#gp-newer{margin-inline-start:auto;font-size:13.5px;color:var(--gp);text-decoration:none;font-weight:600;opacity:.9}#gp-newer:hover{text-decoration:underline}
+/* الوضع الليلي بتاع الصفحة */
+body.dark-mode .gp-card{background:#18221f;border-color:#35453f;color:#e8f0ed}
+body.dark-mode #gp-panel .gp-row select,body.dark-mode #gp-panel .gp-row input{background:#101816;color:#e8f0ed;border-color:#35453f}
+body.dark-mode .gp-out.bad{color:#ff8a94}body.dark-mode .gp-out.bad b{color:#ff8a94}
+body.dark-mode .gp-out.ok,body.dark-mode #gp-saved{color:#6fdc8c}body.dark-mode .gp-out.ok b{color:#6fdc8c}
+body.dark-mode .gp-sum span{color:#e8f0ed}
+/* مساحة تحت علشان زرار الإعدادات مايغطّيش حاجة */
+body{padding-bottom:76px}
+@media (max-width:520px){.gp-card{padding:12px 13px}#gp-newer{margin-inline-start:0;flex-basis:100%}}
+
+/* ===== شكل موحّد للنسخ الخمسة: نفس ألوان النسخة الأحدث، من غير تدرّجات ولا زراير بخمس ألوان ===== */
+:root{--primary:#0b6350;--primary-light:#2f7d69;--primary-dark:#084c3d;--accent:#0b6350;--background:#f1f4f3;--primary-color:#0b6350;--secondary-color:#084c3d;--accent-color:#0b6350;
+  --gx-bg:#f1f4f3;--gx-card:#fff;--gx-line:#cfd9d6;--gx-text:#13211d;--gx-soft:#42534d;--gx-field:#fff;--gx-red:#b3261e;--gx-redbg:#fbe4e1}
+body.dark-mode{--gx-bg:#101816;--gx-card:#18221f;--gx-line:#35453f;--gx-text:#e8f0ed;--gx-soft:#b7c6c0;--gx-field:#101816;--gx-red:#ff9b8f;--gx-redbg:#4a1f1b;--gp:#7fd1b9}
+html,html body,html body.dark-mode{background:var(--gx-bg)!important;color:var(--gx-text)!important;font-family:'Segoe UI',Tahoma,system-ui,sans-serif}
+html body .container,html body.dark-mode .container{max-width:1100px;background:none!important;border:0!important;box-shadow:none!important;padding:16px 16px 28px;margin-top:0;color:var(--gx-text)!important}
+html body .container>header,html body.dark-mode .container>header{background:none!important;box-shadow:none!important;border:0;color:var(--gx-text)!important;padding:14px 0;margin-bottom:8px;text-align:start}
+html body .container>header h1{color:var(--gx-text)!important;font-size:1.7rem;margin-bottom:4px;text-shadow:none}
+html body .container>header .description{color:var(--gx-soft)!important;margin:0;max-width:65ch;font-size:1rem}
+html body .courses-section,html body .results-section,html body .student-info,html body .result-display,html body #results-list,html body .modal,html body .edit-modal{background:var(--gx-card)!important;color:var(--gx-text)!important;border:1px solid var(--gx-line)!important;border-radius:10px!important;box-shadow:none!important}
+html body .courses-section,html body .results-section{padding:20px!important;min-width:0!important}
+html body .courses-section{flex:2 1 420px}html body .results-section{flex:1 1 280px}
+html body h2,html body h3{color:var(--gx-text)!important;border-bottom:0!important;padding-bottom:0;font-size:1.2rem;margin-bottom:12px;text-shadow:none;letter-spacing:0!important}
+html body .result-display{padding:16px!important;margin:0 0 18px!important;max-width:none!important;text-align:start!important;position:static!important}
+html body .result-display p{color:var(--gx-soft);margin:0!important}
+html body .gpa-value{font-size:3.4rem!important;line-height:1.1;margin:0!important;color:var(--gx-text)!important;font-weight:800;letter-spacing:0!important;font-variant-numeric:tabular-nums;text-shadow:none;background:none!important}
+html body .gpa-percentage{font-size:1rem!important;color:var(--gx-soft)!important;margin:2px 0 0!important}
+html body .grade-comment{background:none!important;color:var(--gx-soft)!important;padding:4px 0!important;margin:0!important;font-size:1rem!important;font-weight:600;border:0!important;box-shadow:none!important}
+html body .grade-comment.excellent{color:#14713f!important}html body .grade-comment.poor{color:var(--gx-red)!important}html body.dark-mode .grade-comment.excellent{color:#7ddba0!important}
+/* طريقة الإدخال: اختيارات كبيرة تتداس */
+html body .input-mode{display:flex;flex-wrap:wrap;gap:0 8px;margin:0 0 14px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body .input-mode br{display:none}html body .input-mode label{margin:0 16px 0 0!important;min-height:44px;display:inline-flex;align-items:center;color:var(--gx-text)!important}
+html body .input-mode input[type=radio]{width:20px;height:20px;margin:12px 0;accent-color:var(--gp,var(--primary))}
+/* صفوف المواد: سطور كشف */
+html body .course-inputs{border-top:2px solid var(--gx-text);margin:0}
+html body .course-inputs:empty{display:none}
+html body .course-row,html body .edit-course-row{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(96px,1fr) 118px auto 44px;gap:8px;align-items:center;padding:10px 0!important;margin:0!important;border:0!important;border-bottom:1px solid var(--gx-line)!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+html body .course-row .gp-hrs,html body .edit-course-row .gp-hrs{grid-column:3;display:flex;align-items:center;gap:5px;margin:0;font-size:14px;color:var(--gx-soft)}
+html body .course-row .raw-to-gpa,html body .edit-course-row .raw-to-gpa{grid-column:4;color:var(--gx-soft)!important;font-weight:700;margin:0!important}
+html body .course-row .remove-course,html body .edit-course-row .remove-course{grid-column:5}
+html body .gp-raw{display:flex;align-items:center;gap:4px;min-width:0}
+html body .course-row input,html body .course-row select,html body .edit-course-row input,html body .edit-course-row select,html body .student-info input,html body #resultNote,html body #edit-note,html body .modal input{width:100%!important;min-width:0!important;min-height:44px;margin:0;padding:8px 10px!important;border:1px solid var(--gx-line)!important;border-radius:6px!important;background:var(--gx-field)!important;color:var(--gx-text)!important;font:inherit!important;font-size:16px!important;box-shadow:none!important}
+html body .modal input{margin-bottom:10px}
+html body .gp-bad{border-color:var(--gx-red)!important;background:var(--gx-redbg)!important}
+html body input:focus-visible,html body select:focus-visible,html body button:focus-visible,html body a:focus-visible{outline:3px solid var(--gp,var(--primary))!important;outline-offset:1px}
+/* زرار أساسي واحد، والباقي هادي */
+html body .btn,html body .result-action-btn,html body .login-btn.mini-login-btn{min-height:44px;padding:8px 16px!important;border-radius:6px!important;border:1px solid var(--gx-line)!important;background:var(--gx-card)!important;color:var(--gx-text)!important;box-shadow:none!important;font-weight:600!important;font-size:1rem!important;transform:none!important;margin:0}
+html body .btn:hover,html body .result-action-btn:hover{border-color:var(--gx-text)!important}
+html body #addCourse,html body #modal-login,html body #saveEditBtn,html body #saveGradeScale{background:var(--primary,#0b6350)!important;border-color:transparent!important;color:#fff!important}
+html body #addCourse{background:var(--primary-color,var(--primary))!important}
+html body .btn-danger,html body .result-action-btn[onclick*=delete]{color:var(--gx-red)!important}
+html body .remove-course{width:44px;height:44px;min-width:44px;padding:0!important;font-size:1.3rem!important;border-color:transparent!important;background:none!important}
+html body .buttons{display:flex;flex-direction:row!important;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+html body .buttons .btn{width:auto!important}html body .buttons #resultNote{flex:1 1 100%;order:9}html body .buttons .note{flex-basis:100%;order:10;color:var(--gx-soft)!important;font-size:.92rem;background:none!important;padding:0;margin:0}
+html body table{background:none!important;box-shadow:none!important}html body th{background:none!important;color:var(--gx-soft)!important;border-bottom:2px solid var(--gx-text)!important;font-weight:600;padding:8px!important}
+html body td{background:none!important;color:var(--gx-text)!important;border-bottom:1px solid var(--gx-line)!important;padding:8px!important}html body tr,html body tr:nth-child(even){background:none!important}
+/* الشريط العلوي */
+html body .main-navbar{background:var(--gx-card)!important;border-radius:0!important;box-shadow:none!important;border-bottom:1px solid var(--gx-line);margin:0}
+html body .main-navbar .navbar-brand,html body .main-navbar .nav-link,html body #toggleDarkMode{color:var(--gx-text)!important;letter-spacing:0!important;text-shadow:none!important}
+html body .navbar-brand{white-space:nowrap}@media (max-width:600px){html body .navbar-brand{font-size:1.1rem}html body .input-mode{display:grid;grid-template-columns:20px 1fr}}
+html body .main-navbar .navbar-links li a{padding:8px 10px;font-size:1rem;min-height:44px;border-radius:0;box-shadow:none!important;background:none!important;white-space:nowrap}
+html body .main-navbar .navbar-links{gap:2px}html body .main-navbar .navbar-links li a.active,html body .main-navbar .navbar-links li a:hover{background:none!important;color:var(--gp,var(--primary))!important;box-shadow:inset 0 -3px 0 var(--primary)!important}
+html body nav.main-navbar a#navLogin.nav-link{color:var(--gx-text)!important;text-shadow:none!important;padding:0 14px!important;font-size:1rem!important;background:none!important;border:1px solid var(--gx-line)!important;height:44px!important;display:inline-flex;align-items:center;box-shadow:none!important;border-radius:6px!important;white-space:nowrap;text-decoration:none}
+html body #toggleDarkMode{min-width:44px;min-height:44px}html body .navbar-toggle{min-width:44px;min-height:44px;align-items:center;justify-content:center}html body .navbar-toggle .bar{background:var(--gx-text)!important}
+@media (max-width:900px){html body .main-navbar .navbar-links{position:absolute;top:100%;inset-inline:0;right:0;width:auto;background:var(--gx-card)!important;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--gx-line);display:none;border-radius:0;box-shadow:none}html body .main-navbar .navbar-links.active{display:flex}html body .navbar-toggle{display:flex}}
+/* الشات */
+html body .chatbot-toggle{background:var(--primary)!important;box-shadow:none!important;border-radius:10px!important;width:52px;height:52px;animation:none!important}
+html body .chatbot-window{background:var(--gx-card)!important;border:1px solid var(--gx-line)!important;border-radius:10px!important}html body .chatbot-header{background:var(--primary)!important;border-radius:0}
+html body .message.bot-message{background:var(--gx-bg)!important;color:var(--gx-text)!important;border:1px solid var(--gx-line)!important}html body .message.user-message{background:var(--primary)!important;color:#fff!important;border:0!important}
+html body.dark-mode .chatbot-toggle,html body.dark-mode .chatbot-header,html body.dark-mode .message.user-message,html body.dark-mode #addCourse{background:#0b6350!important}
+@media (max-width:600px){html body .course-row,html body .edit-course-row{grid-template-columns:minmax(0,1fr) 112px auto 44px}html body .course-row .course-name,html body .edit-course-row .course-name{grid-column:1/-1}html body .course-row .gp-hrs,html body .edit-course-row .gp-hrs{grid-column:2}html body .course-row .raw-to-gpa,html body .edit-course-row .raw-to-gpa{grid-column:3}html body .course-row .remove-course,html body .edit-course-row .remove-course{grid-column:4}html body .courses-section,html body .results-section{padding:14px!important;flex-basis:100%}html body .container{padding-inline:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+html body #results-list{max-width:1068px;margin:16px auto!important}
+html body #exportAllResultsPDF,html body #applyAllResults{background:var(--gx-card)!important;color:var(--gx-text)!important;border:1px solid var(--gx-line)!important}
+html body #results-list .result-action-btn{margin:4px 0 4px 6px!important}
+@media (max-width:1100px){html body #results-list{margin-inline:12px!important}}
